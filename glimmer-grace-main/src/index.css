@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aurum design system — minimalist luxury jewellery
+   All colors HSL. Palette: ivory, beige, soft gold, warm ink. */
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;          /* ivory */
+    --foreground: 30 18% 14%;          /* warm ink */
+
+    --card: 40 33% 97%;
+    --card-foreground: 30 18% 14%;
+
+    --popover: 40 33% 97%;
+    --popover-foreground: 30 18% 14%;
+
+    --primary: 30 18% 14%;             /* deep warm ink */
+    --primary-foreground: 40 33% 97%;
+
+    --secondary: 36 25% 90%;           /* warm beige */
+    --secondary-foreground: 30 18% 14%;
+
+    --muted: 36 22% 93%;
+    --muted-foreground: 30 8% 42%;
+
+    --accent: 38 45% 58%;              /* soft gold */
+    --accent-foreground: 40 33% 97%;
+
+    --gold: 38 45% 58%;
+    --gold-deep: 36 40% 45%;
+    --gold-soft: 40 50% 88%;
+    --beige: 36 30% 84%;
+    --ivory: 40 33% 97%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 40 33% 97%;
+
+    --border: 36 18% 86%;
+    --input: 36 18% 86%;
+    --ring: 38 45% 58%;
+
+    --radius: 0.25rem;
+
+    --gradient-gold: linear-gradient(135deg, hsl(38 45% 62%), hsl(36 40% 45%));
+    --gradient-ivory: linear-gradient(180deg, hsl(40 33% 97%), hsl(36 25% 92%));
+
+    --shadow-soft: 0 10px 40px -20px hsl(30 18% 14% / 0.15);
+    --shadow-product: 0 20px 60px -30px hsl(30 18% 14% / 0.2);
+
+    --transition-elegant: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply mx-auto px-6 md:px-10 max-w-7xl;
+  }
+  .eyebrow {
+    @apply uppercase tracking-[0.25em] text-xs text-muted-foreground font-light;
+  }
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background: hsl(var(--foreground));
+    transition: width 0.4s ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+  .product-card-image {
+    @apply overflow-hidden bg-muted;
+  }
+  .product-card-image img {
+    @apply w-full h-full object-cover transition-transform duration-700;
+  }
+  .product-card:hover .product-card-image img {
+    transform: scale(1.04);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 1s ease both;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
